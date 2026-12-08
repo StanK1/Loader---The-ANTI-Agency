@@ -1,0 +1,6 @@
+{
+  "name": "LOUDER® — Independent Creative Studio",
+  "description": "Independent creative studio for brands that refuse to blend in. Brand worlds, visual identities, digital experiences, and culture-first campaigns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
