@@ -69,12 +69,12 @@ export const PROJECTS: ProjectItem[] = [
     accentBg: '#FF4FA3',
     accentText: '#171717',
     year: '2026',
-    client: 'Offscript Apparel London',
+    client: 'Concept Lab Study',
     featured: true,
     challenge:
-      'Streetwear feeds were drowning in identical beige minimalism. Offscript wanted a visual language that felt raw, tactile, and impossible to miss in a quick scroll.',
+      'Streetwear feeds were drowning in identical beige minimalism. This concept explores a visual language that feels raw, tactile, and impossible to miss in a quick scroll.',
     solution:
-      'We built a bold identity around expressive condensed type, cut-paper lookbook photography, custom woven tags, and a playful campaign kit their team can remix season after season.',
+      'Built an identity direction around expressive condensed type, cut-paper lookbook photography, custom woven tags, and a playful campaign kit teams can remix season after season.',
     deliverables: [
       'Brand Strategy & Positioning',
       'Visual Identity & Custom Wordmark',
@@ -82,9 +82,9 @@ export const PROJECTS: ProjectItem[] = [
       'Packaging & Woven Labels',
     ],
     metrics: [
-      { value: '4.2x', label: 'Drop-day sellout velocity' },
-      { value: '+185%', label: 'Organic social mentions in 90 days' },
-      { value: '62K', label: 'Waitlist signups pre-launch' },
+      { value: 'SPEC LAB', label: 'Concept direction study' },
+      { value: '4 ASSETS', label: 'Identity, lookbook, social, merch' },
+      { value: '2 WEEKS', label: 'Typical delivery sprint' },
     ],
   },
   {
@@ -92,27 +92,27 @@ export const PROJECTS: ProjectItem[] = [
     title: 'PLAYMODE',
     trademark: true,
     category: 'Digital Experience',
-    shortDescription: 'An interactive platform for modern play.',
+    shortDescription: 'An interactive platform concept for modern play.',
     image: '/src/assets/images/project_playmode_1796670518048.jpg',
     accentBg: '#334DFF',
     accentText: '#FFFFFF',
     year: '2026',
-    client: 'Playmode Interactive',
+    client: 'Concept Lab Study',
     featured: true,
     challenge:
-      'Playmode was launching an indie arcade community and hardware drop, but their early prototypes felt like another sterile SaaS dashboard instead of a place built for joy and curiosity.',
+      'Indie hardware and community launches often default to sterile SaaS dashboards instead of spaces built for joy and curiosity.',
     solution:
-      'We designed a tactile web playground with spring-physics navigation, custom 3D hardware showcases, sound-reactive micro-interactions, and an arcade leaderboard that turns browsing into play.',
+      'Designed a tactile web playground concept with spring-physics navigation, bold hardware art direction, and kinetic micro-interactions that turn browsing into play.',
     deliverables: [
-      'Interactive Web Platform',
-      '3D Hardware Art Direction',
+      'Interactive Web Concept',
+      'Hardware Art Direction',
       'Motion Design System',
       'Design Tokens & Component Kit',
     ],
     metrics: [
-      { value: '6m 40s', label: 'Average session dwell time' },
-      { value: '+240%', label: 'Community sign-up conversion' },
-      { value: 'Awwwards', label: 'Site of the Day Honoree' },
+      { value: 'SPEC LAB', label: 'Interactive web concept' },
+      { value: '48H', label: 'One-pager sprint option' },
+      { value: 'MOTION', label: 'Scroll & micro-interaction kit' },
     ],
   },
   {
@@ -120,27 +120,27 @@ export const PROJECTS: ProjectItem[] = [
     title: 'GOOD JUICE',
     trademark: true,
     category: 'Campaign',
-    shortDescription: 'A bold campaign for a healthier, happier you.',
+    shortDescription: 'A bold campaign concept for a louder beverage shelf.',
     image: '/src/assets/images/project_good_juice_1796670519384.jpg',
     accentBg: '#FF7438',
     accentText: '#171717',
-    year: '2025',
-    client: 'Good Juice Beverage Co.',
+    year: '2026',
+    client: 'Concept Lab Study',
     featured: true,
     challenge:
-      'Functional sodas were leaning into clinical wellness stereotypes. Good Juice wanted pure, joyful shelf presence and real word of mouth.',
+      'Functional sodas lean heavily into clinical wellness stereotypes. This concept pushes pure, joyful shelf presence and shareable social energy.',
     solution:
-      'We stripped the can down to huge typography on matte cream aluminum, then brought it to life with splash photography, street wheatpaste posters, and creator flavor challenges.',
+      'Stripped the can down to huge typography on matte cream aluminum, paired with splash visuals, street wheatpaste posters, and creator flavor reels.',
     deliverables: [
-      'Integrated Launch Campaign',
-      'Packaging Refresh',
-      'High-Speed Product Film & Stills',
+      'Launch Campaign Concept',
+      'Packaging Direction',
+      'Product Stills & Reels Pack',
       'OOH & Social Creator Toolkit',
     ],
     metrics: [
-      { value: '1.8M', label: 'Cans sold in launch quarter' },
-      { value: '14M+', label: 'Campaign impressions across TikTok & IG' },
-      { value: '320+', label: 'New retail doors unlocked' },
+      { value: 'SPEC LAB', label: 'Campaign & packaging concept' },
+      { value: 'REELS + IG', label: 'Social-first rollout kit' },
+      { value: 'OOH', label: 'Wheatpaste & street posters' },
     ],
   },
   {
@@ -148,24 +148,24 @@ export const PROJECTS: ProjectItem[] = [
     title: 'HYPERLOOP FM',
     trademark: false,
     category: 'Digital Experience',
-    shortDescription: '24/7 underground radio and visual synthesizer on the web.',
+    shortDescription: '24/7 underground radio and visual synthesizer concept.',
     accentBg: '#CBFF38',
     accentText: '#171717',
-    year: '2025',
-    client: 'Hyperloop Radio Collective',
+    year: '2026',
+    client: 'Concept Lab Study',
     featured: false,
     challenge:
-      'Independent radio stations struggled to translate the tactile energy of late-night pirate broadcasts into a browser listening experience.',
+      'Independent radio stations struggle to translate the tactile energy of late-night broadcasts into a browser listening experience.',
     solution:
-      'Built an audio-reactive live player with hand-styled zine episode covers, instant track IDs, and community chat rooms that feel like hanging out in the studio booth.',
+      'Explored an audio-reactive live player with zine episode covers, instant track IDs, and community chat rooms that feel like hanging out in the studio booth.',
     deliverables: [
-      'Web Audio Experience',
+      'Web Audio Concept',
       'Generative Cover System',
       'Live Broadcast Identity',
     ],
     metrics: [
-      { value: '94K', label: 'Monthly active live listeners' },
-      { value: '3.1x', label: 'Merch store revenue lift' },
+      { value: 'SPEC LAB', label: 'Digital product concept' },
+      { value: 'WEB + UI', label: 'Live player art direction' },
     ],
   },
   {
@@ -176,21 +176,21 @@ export const PROJECTS: ProjectItem[] = [
     shortDescription: 'Unapologetic beauty system built for stage lights and late nights.',
     accentBg: '#B7A0FF',
     accentText: '#171717',
-    year: '2025',
-    client: 'Velvet Riot Beauty',
+    year: '2026',
+    client: 'Concept Lab Study',
     featured: false,
     challenge:
-      'Clean-girl beige aesthetics had flattened the color cosmetics aisle. Velvet Riot wanted packaging people proudly leave on the table.',
+      'Clean-girl beige aesthetics have flattened the color cosmetics aisle. This study explores packaging people proudly leave on the table.',
     solution:
-      'Created chrome-dipped sculptural compacts, loud condensed shade naming, and an editorial campaign shot entirely on 35mm flash film.',
+      'Created chrome-dipped sculptural compacts, loud condensed shade naming, and an editorial campaign direction inspired by 35mm flash film.',
     deliverables: [
       'Brand World & Tone of Voice',
       'Structural Packaging Direction',
-      '35mm Launch Campaign',
+      '35mm Campaign Direction',
     ],
     metrics: [
-      { value: '78%', label: 'Repeat customer rate in 6 months' },
-      { value: '+310%', label: 'Direct-to-consumer launch week sales' },
+      { value: 'SPEC LAB', label: 'Brand identity concept' },
+      { value: '35MM', label: 'Flash editorial art direction' },
     ],
   },
   {
@@ -198,24 +198,24 @@ export const PROJECTS: ProjectItem[] = [
     title: 'SONIC DROP',
     trademark: false,
     category: 'Campaign',
-    shortDescription: 'Pop-up listening tour turning subway exits into live stages.',
+    shortDescription: 'Pop-up listening tour concept turning subway exits into stages.',
     accentBg: '#171717',
     accentText: '#CBFF38',
     year: '2026',
-    client: 'Soundwave Audio',
+    client: 'Concept Lab Study',
     featured: false,
     challenge:
-      'Hardware spec sheets rarely convert younger music fans. Soundwave needed people to physically feel the bass before ever checking the price tag.',
+      'Hardware spec sheets rarely convert younger music fans. People need to feel the energy before ever checking the price tag.',
     solution:
-      'Orchestrated 6 surprise city pop-up booths with giant fluorescent posters, NFC vinyl passes, and instant live-mixed reels captured on site.',
+      'Mapped out surprise city pop-up booths with giant fluorescent posters, NFC vinyl passes, and instant live-mixed reels captured on site.',
     deliverables: [
-      'Experiential Campaign',
+      'Experiential Campaign Concept',
       'Guerrilla OOH & Poster System',
-      'Creator Event Production',
+      'Creator Event Playbook',
     ],
     metrics: [
-      { value: '22K', label: 'In-person attendees across 6 cities' },
-      { value: '9.4M', label: 'Earned social video views' },
+      { value: 'SPEC LAB', label: 'Experiential campaign concept' },
+      { value: 'REELS', label: 'On-site social capture system' },
     ],
   },
 ];
@@ -280,10 +280,10 @@ export const SERVICES: ServiceItem[] = [
 ];
 
 export const STUDIO_STATS: StatItem[] = [
-  { id: 'brands', target: 50, suffix: '+', line1: 'BRANDS', line2: '& CREATORS' },
-  { id: 'projects', target: 120, suffix: '+', line1: 'PROJECTS', line2: 'DELIVERED' },
-  { id: 'industries', target: 8, suffix: '+', line1: 'INDUSTRIES', line2: '(AND COUNTING)' },
-  { id: 'energy', target: 100, suffix: '%', line1: 'CREATIVE', line2: 'ENERGY' },
+  { id: 'sprint', target: 48, suffix: 'H', line1: 'SPRINT', line2: 'ONE-PAGERS' },
+  { id: 'launch', target: 350, suffix: '€', line1: 'LAUNCH', line2: 'STARTING TIER' },
+  { id: 'craft', target: 100, suffix: '%', line1: 'DIRECT', line2: 'SENIOR CRAFT' },
+  { id: 'templates', target: 0, suffix: '', line1: 'SAFE', line2: 'TEMPLATES' },
 ];
 
 export const STUDIO_PRINCIPLES: PrincipleItem[] = [

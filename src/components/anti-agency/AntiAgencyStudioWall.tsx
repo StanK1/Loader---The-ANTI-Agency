@@ -120,7 +120,7 @@ export function AntiAgencyStudioWall({ onOpenContact }: AntiAgencyStudioWallProp
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="font-mono text-xs font-extrabold uppercase tracking-[0.16em] text-[#141414]/70">
-                  INSIDE THE STUDIO / LONDON &amp; BERLIN
+                  INSIDE THE STUDIO / SOFIA, EU
                 </p>
                 <h2
                   id="studio-wall-heading"
