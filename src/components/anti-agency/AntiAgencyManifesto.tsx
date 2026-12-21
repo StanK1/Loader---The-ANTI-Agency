@@ -4,6 +4,7 @@ import {
   ANTI_AGENCY_CUTOUTS,
   ANTI_AGENCY_MANIFESTO,
 } from '../../data/antiAgencyData';
+import { BG_MANIFESTO_RULES, UI_COPY, useLang } from '../../i18n/translations';
 import { CutoutImage } from '../CutoutImage';
 import { BrushUnderline, DoodleCrown, FloatingObject } from '../FloatingObject';
 import { MagneticButton } from '../MagneticButton';
@@ -28,51 +29,11 @@ interface AntiAgencyManifestoProps {
   onOpenFullManifesto: () => void;
 }
 
-const TOP_TICKER_ITEMS = [
-  'THE ANTI-AGENCY',
-  'KILL THE SAFE OPTION',
-  'BRAND WORLDS',
-  'CULTURE OVER CORPORATE',
-  'MOTION IS THE LOGO',
-] as const;
-
-const SUB_TICKER_ITEMS = [
-  'NO 120-SLIDE SYNERGY DECKS',
-  'ZERO ACCOUNT LAYERS',
-  'DIRECT TO DIRECTORS',
-  'LONDON & BERLIN',
-  'EST. 2024',
-] as const;
-
 const MANIFESTO_PILLARS = [
-  {
-    id: 'kill-safe',
-    posterIndex: 0,
-    label: 'NO CORPORATE BULLSHIT.',
-    hasUnderline: true,
-    icon: 'bolt',
-  },
-  {
-    id: 'culture-native',
-    posterIndex: 1,
-    label: 'MORE CREATIVE EXPERIMENTS.',
-    hasUnderline: false,
-    icon: 'flask',
-  },
-  {
-    id: 'motion-native',
-    posterIndex: 2,
-    label: 'REAL IMPACT OVER SAFE IDEAS.',
-    hasUnderline: false,
-    icon: 'flame',
-  },
-  {
-    id: 'direct-craft',
-    posterIndex: 3,
-    label: 'PEOPLE, NOT PROCESSES.',
-    hasUnderline: false,
-    icon: 'people',
-  },
+  { id: 'kill-safe', posterIndex: 0, hasUnderline: true, icon: 'bolt' },
+  { id: 'culture-native', posterIndex: 1, hasUnderline: false, icon: 'flask' },
+  { id: 'motion-native', posterIndex: 2, hasUnderline: false, icon: 'flame' },
+  { id: 'direct-craft', posterIndex: 3, hasUnderline: false, icon: 'people' },
 ] as const;
 
 const POSTER_THEMES = [
@@ -114,6 +75,8 @@ export function AntiAgencyManifesto({
   onExploreWork,
   onOpenFullManifesto,
 }: AntiAgencyManifestoProps) {
+  const { lang } = useLang();
+  const t = UI_COPY[lang].manifesto;
   const stageRef = useRef<HTMLDivElement>(null);
   const processRef = useRef<HTMLDivElement>(null);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
@@ -164,7 +127,7 @@ export function AntiAgencyManifesto({
         <div className="flex w-max animate-marquee py-3">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-7 pr-7" aria-hidden={dup === 1}>
-              {TOP_TICKER_ITEMS.map((item, idx) => (
+              {t.topTicker.map((item, idx) => (
                 <div key={`${dup}-${item}`} className="flex items-center gap-7">
                   <span
                     className={`font-display text-3xl sm:text-4xl font-black uppercase leading-none tracking-[0.02em] whitespace-nowrap ${
@@ -186,7 +149,7 @@ export function AntiAgencyManifesto({
           <div className="flex w-max animate-marquee-reverse py-2">
             {[0, 1].map((dup) => (
               <div key={dup} className="flex items-center gap-6 pr-6" aria-hidden={dup === 1}>
-                {SUB_TICKER_ITEMS.map((item) => (
+                {t.subTicker.map((item) => (
                   <div key={`${dup}-${item}`} className="flex items-center gap-6">
                     <span className="font-mono text-[11px] font-extrabold uppercase tracking-[0.16em] whitespace-nowrap">
                       {item}
@@ -219,7 +182,7 @@ export function AntiAgencyManifesto({
           <CheckerboardCorner className="w-full h-auto" />
         </div>
 
-        {/* Floating Dripping Acid-Lime Glow Smiley — Upper Right (scaled cleanly for mobile too) */}
+        {/* Floating Dripping Acid-Lime Glow Smiley */}
         <div
           className="pointer-events-none absolute right-[3%] top-[3%] md:right-[2.5%] md:top-[6%] z-[18] w-16 sm:w-20 md:w-24 lg:w-28"
           style={layerTransform(0.8)}
@@ -243,15 +206,14 @@ export function AntiAgencyManifesto({
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* LEFT 4 COLS: ABOUT US Tape + THE ANTI-MANIFESTO. Headline */}
             <div className="relative z-20 lg:col-span-4" style={layerTransform(0.25)}>
-              {/* Black Taped ABOUT US Stamp */}
               <div className="inline-block -rotate-3 bg-[#141414] px-3.5 py-1 font-mono text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3EFE6] shadow-[3px_3px_0_rgba(20,20,20,0.25)]">
-                ABOUT US
+                {t.aboutStamp}
               </div>
 
               <h2 id="anti-manifesto-heading" className="mt-3 select-none">
                 <span className="flex items-center gap-2 -rotate-[3.5deg]">
                   <span className="font-display text-[clamp(4.2rem,7.2vw,6.8rem)] font-black italic uppercase leading-[0.82] tracking-[-0.03em] text-[#141414]">
-                    THE
+                    {t.hLine1}
                   </span>
                   <FloatingObject duration={4.5} yRange={6} rotateRange={7} className="-translate-y-2">
                     <DoodleCrown color="#141414" className="w-16 h-12 lg:w-20 lg:h-15" />
@@ -261,12 +223,12 @@ export function AntiAgencyManifesto({
                 <span className="relative my-1.5 inline-block -rotate-[3.5deg]">
                   <HotPinkBrushStroke className="pointer-events-none absolute -inset-x-5 -inset-y-1.5 z-0 h-[116%] w-[126%]" />
                   <span className="relative z-10 font-display text-[clamp(4.4rem,7.5vw,7rem)] font-black italic uppercase leading-[0.82] tracking-[-0.03em] text-[#141414]">
-                    ANTI-
+                    {t.hLine2}
                   </span>
                 </span>
 
                 <span className="block -rotate-[3.5deg] font-display text-[clamp(4.1rem,6.9vw,6.4rem)] font-black italic uppercase leading-[0.84] tracking-[-0.03em] text-[#141414]">
-                  MANIFESTO.
+                  {t.hLine3}
                 </span>
               </h2>
 
@@ -275,7 +237,9 @@ export function AntiAgencyManifesto({
               </div>
 
               <p className="mt-5 max-w-[290px] font-mono text-xs lg:text-[13px] font-bold uppercase leading-[1.45] tracking-[0.04em] text-[#141414]">
-                OUR TAKE ON A <strong className="font-black">CREATIVE STUDIO</strong>. A MANIFESTO FOR BRANDS THAT REFUSE TO BE BORING.
+                {t.leftSubPrefix}
+                <strong className="font-black">{t.leftSubStrong}</strong>
+                {t.leftSubSuffix}
               </p>
             </div>
 
@@ -324,21 +288,21 @@ export function AntiAgencyManifesto({
             >
               <div className="max-w-[360px]">
                 <p className="font-display text-[32px] sm:text-4xl lg:text-[42px] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#141414]">
-                  <span className="block">WE&apos;RE A CREATIVE</span>
-                  <span className="block">STUDIO THAT</span>
+                  <span className="block">{t.rightL1}</span>
+                  <span className="block">{t.rightL2}</span>
                   <span className="relative my-1 inline-block -rotate-1 px-2 py-0.5">
                     <LimeBrushButtonBg className="pointer-events-none absolute inset-0 h-full w-full" />
-                    <span className="relative z-10">REFUSES TO FOLLOW</span>
+                    <span className="relative z-10">{t.rightL3}</span>
                   </span>
                   <br />
                   <span className="relative inline-block -rotate-1 px-2 py-0.5">
                     <LimeBrushButtonBg className="pointer-events-none absolute inset-0 h-full w-full" />
-                    <span className="relative z-10">THE RULES.</span>
+                    <span className="relative z-10">{t.rightL4}</span>
                   </span>
                 </p>
 
                 <p className="mt-4 sm:mt-5 font-mono text-xs sm:text-[13px] font-bold leading-[1.6] tracking-[0.02em] text-[#141414]/85">
-                  We mix strategy, design, tech and culture to build brands, experiences and campaigns that actually feel alive.
+                  {t.rightBody}
                 </p>
 
                 <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3">
@@ -347,7 +311,7 @@ export function AntiAgencyManifesto({
                     cursorLabel="PROCESS"
                     className="inline-flex min-h-[48px] items-center gap-2 -rotate-1 rounded-xl border-[2.5px] border-[#141414] bg-[#CBFF38] px-6 py-2.5 font-display text-2xl font-black italic uppercase leading-none tracking-[0.02em] text-[#141414] shadow-[4px_5px_0_#141414] transition-transform duration-150 hover:rotate-0 hover:bg-[#d8ff66] active:translate-y-0.5 group"
                   >
-                    <span>OUR PROCESS</span>
+                    <span>{t.ourProcess}</span>
                     <ArrowUpRight className="w-5 h-5 stroke-[2.7] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </MagneticButton>
 
@@ -357,7 +321,7 @@ export function AntiAgencyManifesto({
                     data-cursor="NOTES"
                     className="min-h-[44px] px-3 py-2 font-mono text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#141414] underline decoration-2 underline-offset-4 hover:text-[#FF2090] transition-colors"
                   >
-                    STUDIO NOTES
+                    {t.studioNotes}
                   </button>
                 </div>
               </div>
@@ -412,7 +376,7 @@ export function AntiAgencyManifesto({
                   </div>
                   <div>
                     <span className="block font-display text-[17px] sm:text-xl lg:text-[22px] font-black italic uppercase leading-[0.95] tracking-[0.01em] text-[#141414] group-hover:text-[#1B3BFF] transition-colors">
-                      {pillar.label}
+                      {t.pillars[idx]}
                     </span>
                     {pillar.hasUnderline && (
                       <div className="mt-1 w-20 sm:w-28">
@@ -472,13 +436,12 @@ export function AntiAgencyManifesto({
             {/* Left 5 Cols: Giant HOW WE THINK. + Dripping Pink Underline + Shuffle Controls */}
             <div className="lg:col-span-5">
               <p className="font-mono text-xs font-extrabold uppercase tracking-[0.16em] text-[#CBFF38]">
-                OUR PROCESS / PEEL THE STACK
+                {t.howEyebrow}
               </p>
 
               <h3 className="mt-3 font-display text-6xl sm:text-7xl lg:text-[88px] font-black italic uppercase leading-[0.84] tracking-[-0.03em]">
-                <span className="text-white">HOW </span>
-                <span className="text-[#CBFF38]">WE</span>
-                <span className="block text-[#CBFF38]">THINK.</span>
+                <span className="text-white">{t.howL1} </span>
+                <span className="block text-[#CBFF38]">{t.howL2}</span>
               </h3>
 
               <div className="mt-1 w-64 sm:w-72">
@@ -486,9 +449,7 @@ export function AntiAgencyManifesto({
               </div>
 
               <p className="mt-4 font-mono text-xs sm:text-sm font-bold uppercase leading-relaxed tracking-[0.08em] text-[#F3EFE6]/85">
-                FOUR RULES.
-                <br />
-                ZERO SAFE OPTIONS.
+                {t.howDesc}
               </p>
 
               {/* Tactile Next/Prev Shuffle Controls + Counter */}
@@ -498,8 +459,8 @@ export function AntiAgencyManifesto({
                     <button
                       type="button"
                       onClick={handlePrevPoster}
-                      aria-label="Previous manifesto poster"
-                      data-cursor="PREV"
+                      aria-label={t.prev}
+                      data-cursor={t.prev}
                       className="inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center border-2 border-[#F3EFE6]/40 bg-[#141414] text-[#F3EFE6] hover:border-[#CBFF38] hover:bg-[#CBFF38] hover:text-[#141414] transition-colors focus-visible:outline-2 focus-visible:outline-[#CBFF38]"
                     >
                       <ArrowLeft className="w-5 h-5 stroke-[2.4]" />
@@ -507,8 +468,8 @@ export function AntiAgencyManifesto({
                     <button
                       type="button"
                       onClick={handleNextPoster}
-                      aria-label="Next manifesto poster"
-                      data-cursor="NEXT"
+                      aria-label={t.next}
+                      data-cursor={t.next}
                       className="inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center border-2 border-[#F3EFE6]/40 bg-[#141414] text-[#F3EFE6] hover:border-[#CBFF38] hover:bg-[#CBFF38] hover:text-[#141414] transition-colors focus-visible:outline-2 focus-visible:outline-[#CBFF38]"
                     >
                       <ArrowRight className="w-5 h-5 stroke-[2.4]" />
@@ -530,7 +491,7 @@ export function AntiAgencyManifesto({
                   data-cursor="WORK"
                   className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.12em] text-[#CBFF38] hover:text-[#FF2090] transition-colors whitespace-nowrap"
                 >
-                  <span>SEE THE DAMAGE</span>
+                  <span>{t.exploreWorkBtn}</span>
                   <ArrowUpRight className="w-4 h-4 shrink-0" />
                 </button>
               </div>
@@ -540,6 +501,8 @@ export function AntiAgencyManifesto({
             <div className="lg:col-span-7">
               <div className="relative mx-auto flex min-h-[385px] sm:min-h-[470px] w-full max-w-[660px] items-center justify-center">
                 {ANTI_AGENCY_MANIFESTO.map((rule, idx) => {
+                  const bgRule = lang === 'bg' ? BG_MANIFESTO_RULES[rule.id] : undefined;
+                  const localizedRule = bgRule ? { ...rule, ...bgRule } : rule;
                   const theme = POSTER_THEMES[idx];
                   const isFront = idx === activePosterIdx;
                   const relOffset =
@@ -560,7 +523,7 @@ export function AntiAgencyManifesto({
                       type="button"
                       onClick={() => setActivePosterIdx(idx)}
                       aria-pressed={isFront}
-                      aria-label={`Rule ${rule.number}: ${rule.title}`}
+                      aria-label={`${localizedRule.number}: ${localizedRule.title}`}
                       data-cursor={isFront ? 'ACTIVE' : `PEEL 0${idx + 1}`}
                       style={{
                         backgroundColor: theme.bg,
@@ -591,7 +554,7 @@ export function AntiAgencyManifesto({
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="font-mono text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] opacity-75">
-                              POSTER {rule.number} / 04
+                              {lang === 'bg' ? 'ПЛАКАТ' : 'POSTER'} {localizedRule.number} / 04
                             </span>
                             <span
                               className="-rotate-2 px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.1em]"
@@ -600,26 +563,34 @@ export function AntiAgencyManifesto({
                                 color: theme.stampInk,
                               }}
                             >
-                              {rule.proofMetric}
+                              {localizedRule.proofMetric}
                             </span>
                           </div>
 
                           <h4 className="mt-3.5 sm:mt-4 font-display text-[38px] sm:text-6xl font-black uppercase leading-[0.88] tracking-[-0.03em]">
-                            {rule.number}. {rule.title}
+                            {localizedRule.number}. {localizedRule.title}
                           </h4>
 
                           <p className="mt-3 sm:mt-4 font-sans text-[15px] sm:text-lg font-extrabold leading-snug opacity-95">
-                            {rule.tagline}
+                            {localizedRule.tagline}
                           </p>
 
                           <p className="mt-2.5 sm:mt-3 font-sans text-xs sm:text-sm leading-relaxed opacity-85">
-                            {rule.body}
+                            {localizedRule.body}
                           </p>
                         </div>
 
                         <div className="mt-5 sm:mt-6 flex items-center justify-between gap-2 border-t border-current/20 pt-2.5 sm:pt-3 font-mono text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.1em] opacity-75">
                           <span className="whitespace-nowrap">LOUDER®</span>
-                          <span className="whitespace-nowrap">{isFront ? 'TAP TO PEEL ↗' : 'BRING TO FRONT ↗'}</span>
+                          <span className="whitespace-nowrap">
+                            {isFront
+                              ? lang === 'bg'
+                                ? 'ОТЛЕПИ ↗'
+                                : 'TAP TO PEEL ↗'
+                              : lang === 'bg'
+                                ? 'ИЗКАРАЙ ОТПРЕД ↗'
+                                : 'BRING TO FRONT ↗'}
+                          </span>
                         </div>
                       </div>
                     </button>

@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ProjectItem, ServiceItem } from '../../data/studioData';
+import { LanguageContext, type Lang } from '../../i18n/translations';
 import { ContactModal, ManifestoModal, ProjectModal } from '../Modals';
 import { AntiAgencyDisciplineLab } from './AntiAgencyDisciplineLab';
 import { AntiAgencyDossier } from './AntiAgencyDossier';
@@ -9,10 +10,32 @@ import { AntiAgencyNavbar } from './AntiAgencyNavbar';
 import { AntiAgencyStudioWall } from './AntiAgencyStudioWall';
 
 export function AntiAgencyOnePage() {
+  const [lang, setLangState] = useState<Lang>(() => {
+    if (typeof window === 'undefined') return 'bg';
+    const saved = window.localStorage.getItem('louder-lang');
+    return saved === 'en' || saved === 'bg' ? saved : 'bg';
+  });
   const [contactOpen, setContactOpen] = useState(false);
   const [contactService, setContactService] = useState<string | undefined>(undefined);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  const setLang = (next: Lang) => {
+    setLangState(next);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('louder-lang', next);
+    }
+  };
+
+  const toggleLang = () => setLang(lang === 'bg' ? 'en' : 'bg');
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title =
+      lang === 'bg'
+        ? 'LOUDER® | Анти-Агенцията Креативно Студио'
+        : 'LOUDER® | The Anti-Agency Creative Studio';
+  }, [lang]);
 
   const handleOpenContact = (preselectedService?: string) => {
     setContactService(preselectedService);
@@ -36,9 +59,10 @@ export function AntiAgencyOnePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F3EFE6] text-[#141414]">
-      {/* Seamless Reference-Matched Navigation */}
-      <AntiAgencyNavbar onOpenContact={handleOpenContact} />
+    <LanguageContext.Provider value={{ lang, setLang, toggleLang }}>
+      <div className="min-h-screen bg-[#F3EFE6] text-[#141414]">
+        {/* Seamless Reference-Matched Navigation */}
+        <AntiAgencyNavbar onOpenContact={handleOpenContact} />
 
       <main>
         {/* Full-Bleed Animated Cutout Hero Matching Reference Artwork */}
@@ -77,11 +101,12 @@ export function AntiAgencyOnePage() {
         onStartSimilar={handleStartSimilarProject}
       />
 
-      <ManifestoModal
-        open={aboutOpen}
-        onClose={() => setAboutOpen(false)}
-        onOpenContact={() => handleOpenContact()}
-      />
-    </div>
+        <ManifestoModal
+          open={aboutOpen}
+          onClose={() => setAboutOpen(false)}
+          onOpenContact={() => handleOpenContact()}
+        />
+      </div>
+    </LanguageContext.Provider>
   );
 }

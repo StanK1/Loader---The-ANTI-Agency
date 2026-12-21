@@ -8,6 +8,13 @@ import {
   type ProjectItem,
 } from '../data/studioData';
 import {
+  BG_PRINCIPLES,
+  BG_SERVICES,
+  localizeProject,
+  UI_COPY,
+  useLang,
+} from '../i18n/translations';
+import {
   validateContactForm,
   type ContactFormValues,
 } from '../utils/studioLogic';
@@ -24,6 +31,8 @@ export function ContactModal({
   preselectedService,
   onClose,
 }: ContactModalProps) {
+  const { lang } = useLang();
+  const t = UI_COPY[lang].modals;
   const [values, setValues] = useState<ContactFormValues>({
     name: '',
     email: '',
@@ -105,10 +114,11 @@ export function ContactModal({
                   id="contact-modal-title"
                   className="font-display text-4xl sm:text-5xl font-black italic uppercase leading-[0.88] text-[#171717]"
                 >
-                  LET&apos;S MAKE <span className="text-[#334DFF]">A SCENE.</span>
+                  {t.contactH1}
+                  <span className="text-[#334DFF]">{t.contactH2}</span>
                 </h2>
                 <p className="mt-2 text-sm font-medium text-[#171717]/75">
-                  Tell us what you&apos;re dreaming up. Real humans from our studio reply within 24 hours.
+                  {t.contactSub}
                 </p>
               </div>
               <button
@@ -127,17 +137,17 @@ export function ContactModal({
                   <CheckCircle2 className="w-8 h-8 stroke-[2.4] shrink-0" />
                   <div>
                     <p className="font-mono text-xs font-bold uppercase tracking-[0.12em]">
-                      BRIEF RECEIVED / {submittedRef}
+                      {t.briefReceived} / {submittedRef}
                     </p>
                     <h3 className="font-display text-3xl font-black italic uppercase leading-none mt-1">
-                      LOUD AND CLEAR, {values.name.toUpperCase()}.
+                      {t.loudAndClear} {values.name.toUpperCase()}.
                     </h3>
                   </div>
                 </div>
                 <p className="mt-4 text-sm font-medium leading-relaxed">
-                  Our creative directors have your brief for{' '}
-                  <strong className="font-extrabold">{values.service}</strong> ({values.budget}) and will reach out to{' '}
-                  <strong className="font-extrabold">{values.email}</strong> shortly.
+                  {t.receivedBody1}{' '}
+                  <strong className="font-extrabold">{values.service}</strong> ({values.budget}) {t.receivedBody2}{' '}
+                  <strong className="font-extrabold">{values.email}</strong> {t.receivedBody3}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <button
@@ -145,27 +155,27 @@ export function ContactModal({
                     onClick={onClose}
                     className="rounded-full bg-[#171717] px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.08em] text-white hover:bg-[#334DFF] transition-colors"
                   >
-                    BACK TO STUDIO
+                    {t.backToStudio}
                   </button>
                   <button
                     type="button"
                     onClick={handleReset}
                     className="rounded-full border-2 border-[#171717] bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.08em] text-[#171717] hover:bg-[#F7F2E8] transition-colors"
                   >
-                    SEND ANOTHER BRIEF
+                    {t.sendAnother}
                   </button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-                {/* Discipline Selector */}
                 <div>
                   <span className="block text-xs font-extrabold uppercase tracking-[0.1em] text-[#171717] mb-2">
-                    WHAT ARE WE MAKING?
+                    {t.whatMaking}
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {SERVICES.map((svc) => {
                       const selected = values.service === svc.title;
+                      const label = lang === 'bg' ? BG_SERVICES[svc.id]?.title ?? svc.title : svc.title;
                       return (
                         <button
                           key={svc.id}
@@ -181,7 +191,7 @@ export function ContactModal({
                             selected ? 'shadow-[3px_3px_0_#171717] -translate-y-0.5' : 'hover:bg-[#171717]/5'
                           }`}
                         >
-                          {svc.title}
+                          {label}
                         </button>
                       );
                     })}
@@ -193,14 +203,13 @@ export function ContactModal({
                   )}
                 </div>
 
-                {/* Name & Email */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="contact-name"
                       className="block text-xs font-extrabold uppercase tracking-[0.1em] text-[#171717] mb-1.5"
                     >
-                      YOUR NAME *
+                      {t.yourName}
                     </label>
                     <input
                       id="contact-name"
@@ -210,7 +219,7 @@ export function ContactModal({
                         setValues((prev) => ({ ...prev, name: e.target.value }));
                         setErrors((prev) => ({ ...prev, name: undefined }));
                       }}
-                      placeholder="Alex Rivera"
+                      placeholder={t.namePlaceholder}
                       className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-sm font-medium text-[#171717] placeholder:text-[#171717]/40 focus:outline-none focus:ring-2 focus:ring-[#334DFF] ${
                         errors.name ? 'border-[#D91656]' : 'border-[#171717]'
                       }`}
@@ -227,7 +236,7 @@ export function ContactModal({
                       htmlFor="contact-email"
                       className="block text-xs font-extrabold uppercase tracking-[0.1em] text-[#171717] mb-1.5"
                     >
-                      EMAIL ADDRESS *
+                      {t.email}
                     </label>
                     <input
                       id="contact-email"
@@ -237,7 +246,7 @@ export function ContactModal({
                         setValues((prev) => ({ ...prev, email: e.target.value }));
                         setErrors((prev) => ({ ...prev, email: undefined }));
                       }}
-                      placeholder="alex@brand.com"
+                      placeholder={t.emailPlaceholder}
                       className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-sm font-medium text-[#171717] placeholder:text-[#171717]/40 focus:outline-none focus:ring-2 focus:ring-[#334DFF] ${
                         errors.email ? 'border-[#D91656]' : 'border-[#171717]'
                       }`}
@@ -250,14 +259,13 @@ export function ContactModal({
                   </div>
                 </div>
 
-                {/* Company & Budget */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="contact-company"
                       className="block text-xs font-extrabold uppercase tracking-[0.1em] text-[#171717] mb-1.5"
                     >
-                      BRAND / COMPANY
+                      {t.company}
                     </label>
                     <input
                       id="contact-company"
@@ -266,7 +274,7 @@ export function ContactModal({
                       onChange={(e) =>
                         setValues((prev) => ({ ...prev, company: e.target.value }))
                       }
-                      placeholder="Optional"
+                      placeholder={t.optional}
                       className="w-full rounded-xl border-2 border-[#171717] bg-white px-4 py-3 text-sm font-medium text-[#171717] placeholder:text-[#171717]/40 focus:outline-none focus:ring-2 focus:ring-[#334DFF]"
                     />
                   </div>
@@ -276,7 +284,7 @@ export function ContactModal({
                       htmlFor="contact-budget"
                       className="block text-xs font-extrabold uppercase tracking-[0.1em] text-[#171717] mb-1.5"
                     >
-                      ESTIMATED BUDGET
+                      {t.budget}
                     </label>
                     <select
                       id="contact-budget"
@@ -295,13 +303,12 @@ export function ContactModal({
                   </div>
                 </div>
 
-                {/* Project Brief */}
                 <div>
                   <label
                     htmlFor="contact-message"
                     className="block text-xs font-extrabold uppercase tracking-[0.1em] text-[#171717] mb-1.5"
                   >
-                    PROJECT BRIEF *
+                    {t.brief}
                   </label>
                   <textarea
                     id="contact-message"
@@ -311,7 +318,7 @@ export function ContactModal({
                       setValues((prev) => ({ ...prev, message: e.target.value }));
                       setErrors((prev) => ({ ...prev, message: undefined }));
                     }}
-                    placeholder="Tell us about your launch timeline, goals, or wildest creative idea..."
+                    placeholder={t.briefPlaceholder}
                     className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-sm font-medium text-[#171717] placeholder:text-[#171717]/40 focus:outline-none focus:ring-2 focus:ring-[#334DFF] ${
                       errors.message ? 'border-[#D91656]' : 'border-[#171717]'
                     }`}
@@ -323,21 +330,20 @@ export function ContactModal({
                   )}
                 </div>
 
-                {/* Submit & Direct Email */}
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <a
                     href="mailto:hello@louder.studio"
                     className="inline-flex items-center gap-2 text-xs font-bold text-[#171717]/80 hover:text-[#334DFF] transition-colors"
                   >
                     <Mail className="w-4 h-4" />
-                    <span>Or email hello@louder.studio</span>
+                    <span>{t.orEmail}</span>
                   </a>
 
                   <button
                     type="submit"
                     className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border-2 border-[#171717] bg-[#CBFF38] px-7 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.08em] text-[#171717] shadow-[4px_4px_0_#171717] transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#171717] active:scale-95"
                   >
-                    <span>SEND BRIEF</span>
+                    <span>{t.sendBrief}</span>
                     <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                   </button>
                 </div>
@@ -362,6 +368,11 @@ export function ProjectModal({
   onClose,
   onStartSimilar,
 }: ProjectModalProps) {
+  const { lang } = useLang();
+  const t = UI_COPY[lang].modals;
+  const dossierT = UI_COPY[lang].dossier;
+  const localized = project ? localizeProject(project, lang) : null;
+
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -379,7 +390,7 @@ export function ProjectModal({
 
   return (
     <AnimatePresence>
-      {project && (
+      {localized && (
         <div
           role="dialog"
           aria-modal="true"
@@ -401,15 +412,14 @@ export function ProjectModal({
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[28px] border-2 border-[#171717] bg-[#F7F2E8] shadow-[10px_10px_0px_#171717]"
           >
-            {/* Visual Banner */}
             <div
               className="relative h-56 sm:h-72 w-full overflow-hidden border-b-2 border-[#171717]"
-              style={{ backgroundColor: project.accentBg }}
+              style={{ backgroundColor: localized.accentBg }}
             >
-              {project.image && (
+              {localized.image && (
                 <img
-                  src={project.image}
-                  alt={project.title}
+                  src={localized.image}
+                  alt={localized.title}
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover"
                 />
@@ -426,25 +436,23 @@ export function ProjectModal({
 
               <div className="absolute bottom-5 left-6 right-6">
                 <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#CBFF38]">
-                  {project.category} / {project.client} / {project.year}
+                  {dossierT.categories[localized.category]} / {localized.client} / {localized.year}
                 </p>
                 <h2
                   id="project-modal-title"
                   className="mt-1 font-display text-5xl sm:text-6xl font-black italic uppercase leading-[0.86] text-white"
                 >
-                  {project.title}
-                  {project.trademark && (
+                  {localized.title}
+                  {localized.trademark && (
                     <sup className="ml-0.5 text-xl not-italic font-sans font-bold align-super">®</sup>
                   )}
                 </h2>
               </div>
             </div>
 
-            {/* Body */}
             <div className="p-6 sm:p-8 space-y-6">
-              {/* Quantified Impact Strip */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {project.metrics.map((metric) => (
+                {localized.metrics.map((metric) => (
                   <div
                     key={metric.label}
                     className="rounded-2xl border-2 border-[#171717] bg-white p-4"
@@ -462,29 +470,28 @@ export function ProjectModal({
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <h3 className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#171717]/60">
-                    THE CHALLENGE
+                    {t.challenge}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#171717]">
-                    {project.challenge}
+                    {localized.challenge}
                   </p>
                 </div>
                 <div>
                   <h3 className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#171717]/60">
-                    THE LOUDER APPROACH
+                    {t.solution}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#171717]">
-                    {project.solution}
+                    {localized.solution}
                   </p>
                 </div>
               </div>
 
-              {/* Deliverables */}
               <div className="border-t border-[#171717]/15 pt-5">
                 <h3 className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#171717]/60">
-                  DELIVERABLES
+                  {t.deliverables}
                 </h3>
                 <p className="mt-2 text-sm font-semibold text-[#171717]">
-                  {project.deliverables.join(', ')}
+                  {localized.deliverables.join(', ')}
                 </p>
               </div>
 
@@ -494,14 +501,14 @@ export function ProjectModal({
                   onClick={onClose}
                   className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#171717] underline underline-offset-4 hover:text-[#334DFF]"
                 >
-                  BACK TO WORK
+                  {lang === 'bg' ? 'ОБРАТНО КЪМ ПРОЕКТИТЕ' : 'BACK TO WORK'}
                 </button>
                 <button
                   type="button"
-                  onClick={() => onStartSimilar(mapCategoryToService(project.category))}
+                  onClick={() => onStartSimilar(mapCategoryToService(localized.category))}
                   className="inline-flex items-center gap-2 rounded-full border-2 border-[#171717] bg-[#CBFF38] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.08em] text-[#171717] shadow-[4px_4px_0_#171717] hover:bg-[#d8ff66] transition-all"
                 >
-                  <span>BUILD SOMETHING LIKE THIS</span>
+                  <span>{t.startSimilar}</span>
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </button>
               </div>
@@ -525,6 +532,10 @@ export function ManifestoModal({
   onClose,
   onOpenContact,
 }: ManifestoModalProps) {
+  const { lang } = useLang();
+  const t = UI_COPY[lang].modals;
+  const principles = lang === 'bg' ? BG_PRINCIPLES : STUDIO_PRINCIPLES;
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -561,13 +572,14 @@ export function ManifestoModal({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#334DFF]">
-                  STUDIO NOTES / LONDON, BERLIN &amp; REMOTE
+                  {t.manifestoTag}
                 </p>
                 <h2
                   id="manifesto-modal-title"
                   className="mt-1 font-display text-4xl sm:text-5xl font-black italic uppercase leading-[0.88] text-[#171717]"
                 >
-                  HOW WE <span className="text-[#FF4FA3]">THINK.</span>
+                  {t.manifestoTitle1}
+                  <span className="text-[#FF4FA3]">{t.manifestoTitle2}</span>
                 </h2>
               </div>
               <button
@@ -580,8 +592,12 @@ export function ManifestoModal({
               </button>
             </div>
 
+            <p className="mt-4 text-sm leading-relaxed text-[#171717]/80">
+              {t.manifestoIntro}
+            </p>
+
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {STUDIO_PRINCIPLES.map((item) => (
+              {principles.map((item) => (
                 <div
                   key={item.number}
                   className="rounded-2xl border-2 border-[#171717] bg-white p-5"
@@ -604,7 +620,7 @@ export function ManifestoModal({
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#171717]/15 pt-5">
               <p className="text-xs font-semibold text-[#171717]/75">
-                Ready to turn the volume all the way up?
+                {lang === 'bg' ? 'Готов ли си да усилиш звука докрай?' : 'Ready to turn the volume all the way up?'}
               </p>
               <button
                 type="button"
@@ -614,7 +630,7 @@ export function ManifestoModal({
                 }}
                 className="inline-flex items-center gap-2 rounded-full bg-[#171717] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.08em] text-[#CBFF38] hover:bg-[#334DFF] hover:text-white transition-colors"
               >
-                <span>START A PROJECT</span>
+                <span>{t.manifestoCta}</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
               </button>
             </div>
