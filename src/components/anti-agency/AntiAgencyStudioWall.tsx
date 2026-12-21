@@ -137,9 +137,9 @@ export function AntiAgencyStudioWall({ onOpenContact }: AntiAgencyStudioWallProp
             <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
               {STUDIO_WALL_FRAMES.map((frame, index) => {
                 const cardTilt =
-                  index === 0
+                  index % 3 === 0
                     ? 'md:-rotate-[1.5deg]'
-                    : index === 1
+                    : index % 3 === 1
                     ? 'md:rotate-[1deg]'
                     : 'md:-rotate-[1deg]';
                 return (
@@ -162,6 +162,8 @@ export function AntiAgencyStudioWall({ onOpenContact }: AntiAgencyStudioWallProp
                       <img
                         src={frame.image}
                         alt={frame.title}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className={`h-full w-full ${frame.imageClass} transition-transform duration-500 group-hover:scale-110`}
                       />

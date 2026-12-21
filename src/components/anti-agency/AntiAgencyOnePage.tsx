@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { ProjectItem, ServiceItem } from '../../data/studioData';
-import { CustomCursor } from '../CustomCursor';
 import { ContactModal, ManifestoModal, ProjectModal } from '../Modals';
 import { AntiAgencyDisciplineLab } from './AntiAgencyDisciplineLab';
 import { AntiAgencyDossier } from './AntiAgencyDossier';
@@ -38,8 +37,6 @@ export function AntiAgencyOnePage() {
 
   return (
     <div className="min-h-screen bg-[#F3EFE6] text-[#141414]">
-      <CustomCursor />
-
       {/* Seamless Reference-Matched Navigation */}
       <AntiAgencyNavbar onOpenContact={handleOpenContact} />
 
