@@ -2,6 +2,12 @@ import { useState } from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { SERVICES, type ServiceItem } from '../../data/studioData';
 import { DISCIPLINE_LAB_EXTRAS } from '../../data/antiAgencyData';
+import {
+  BG_DISCIPLINE_EXTRAS,
+  BG_SERVICES,
+  UI_COPY,
+  useLang,
+} from '../../i18n/translations';
 import { resolveItemByIdOrFirst } from '../../utils/studioLogic';
 import { BrushUnderline } from '../FloatingObject';
 import { MagneticButton } from '../MagneticButton';
@@ -14,11 +20,22 @@ interface AntiAgencyDisciplineLabProps {
 export function AntiAgencyDisciplineLab({
   onSelectService,
 }: AntiAgencyDisciplineLabProps) {
+  const { lang } = useLang();
+  const t = UI_COPY[lang].lab;
   const [activeId, setActiveId] = useState<string>(SERVICES[0].id);
 
   const activeService = resolveItemByIdOrFirst(SERVICES, activeId) ?? SERVICES[0];
-  const activeExtra =
+  const baseExtra =
     DISCIPLINE_LAB_EXTRAS[activeService.id] ?? DISCIPLINE_LAB_EXTRAS['brand-strategy'];
+  const bgService = lang === 'bg' ? BG_SERVICES[activeService.id] : undefined;
+  const bgExtra = lang === 'bg' ? BG_DISCIPLINE_EXTRAS[activeService.id] : undefined;
+
+  const displayTitle = bgService?.title ?? activeService.title;
+  const displayTimeline = bgService?.timeline ?? activeService.timeline;
+  const displayCode = bgExtra?.code ?? baseExtra.code;
+  const displayMantra = bgExtra?.mantra ?? baseExtra.mantra;
+  const displayOutputs = bgExtra?.outputs ?? baseExtra.outputs;
+  const displayIdealFor = bgExtra?.idealFor ?? baseExtra.idealFor;
 
   return (
     <section
@@ -33,13 +50,13 @@ export function AntiAgencyDisciplineLab({
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs font-extrabold uppercase tracking-[0.16em] text-[#141414]/70">
-              WHAT WE MAKE
+              {t.eyebrow}
             </p>
             <h2
               id="discipline-lab-heading"
               className="mt-2 font-display text-5xl sm:text-7xl lg:text-[84px] font-black uppercase leading-[0.86] tracking-[-0.03em] text-[#141414]"
             >
-              DISCIPLINE LAB.
+              {t.heading}
             </h2>
             <div className="mt-1.5 w-44 sm:w-52">
               <BrushUnderline color="#CBFF38" className="w-full h-3.5" />
@@ -47,7 +64,7 @@ export function AntiAgencyDisciplineLab({
           </div>
 
           <p className="max-w-md font-mono text-xs sm:text-sm font-bold uppercase leading-relaxed tracking-[0.04em] text-[#141414]/80">
-            PICK A DISCIPLINE TO SEE WHAT WE BUILD TOGETHER, HOW FAST WE MOVE, AND HOW TO KICK OFF.
+            {t.sub}
           </p>
         </div>
 
@@ -61,6 +78,7 @@ export function AntiAgencyDisciplineLab({
           >
             {SERVICES.map((service, index) => {
               const isSelected = service.id === activeService.id;
+              const tabTitle = lang === 'bg' ? BG_SERVICES[service.id]?.title ?? service.title : service.title;
               const tiltClass =
                 index % 2 === 0 ? '-rotate-[1.2deg] sm:-rotate-[1.8deg]' : 'rotate-[0.9deg] sm:rotate-[1.2deg]';
               return (
@@ -92,7 +110,7 @@ export function AntiAgencyDisciplineLab({
                       0{index + 1}
                     </span>
                     <span className="font-display text-[26px] sm:text-4xl font-black uppercase leading-none tracking-[-0.01em]">
-                      {service.title}
+                      {tabTitle}
                     </span>
                   </div>
                   <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 stroke-[2.5] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -101,7 +119,7 @@ export function AntiAgencyDisciplineLab({
             })}
 
             <div className="mt-2 border-2 border-[#141414]/20 bg-[#F8F5EE] px-4 py-3 font-mono text-[11px] sm:text-xs font-bold uppercase leading-relaxed text-[#141414]/85">
-              WANT THE WHOLE WORLD? WE TEAM UP FROM FIRST SPARK ALL THE WAY TO LAUNCH DAY.
+              {t.note}
             </div>
           </div>
 
@@ -113,42 +131,40 @@ export function AntiAgencyDisciplineLab({
 
             <div
               role="tabpanel"
-              aria-label={`${activeService.title} specification sheet`}
+              aria-label={`${displayTitle} specification sheet`}
               className="relative border-2 border-[#141414] bg-[#F8F5EE] p-5 sm:p-8 lg:p-10 shadow-[6px_6px_0_#141414] sm:shadow-[8px_8px_0_#141414]"
             >
               {/* Colored Spec Top Accent Bar */}
-              <div
-                className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#141414] pb-3.5 sm:pb-4"
-              >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#141414] pb-3.5 sm:pb-4">
                 <span
                   className="px-2.5 py-1 sm:px-3 font-mono text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em]"
                   style={{
-                    backgroundColor: activeExtra.accent,
-                    color: activeExtra.ink,
+                    backgroundColor: baseExtra.accent,
+                    color: baseExtra.ink,
                   }}
                 >
-                  {activeExtra.code}
+                  {displayCode}
                 </span>
                 <span className="font-mono text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.1em] text-[#141414]">
-                  TIMELINE: {activeService.timeline.toUpperCase()}
+                  {t.timelineLabel} {displayTimeline.toUpperCase()}
                 </span>
               </div>
 
               {/* Discipline Title & Mantra */}
               <h3 className="mt-5 sm:mt-6 font-display text-4xl sm:text-6xl font-black italic uppercase leading-[0.88] tracking-[-0.02em] text-[#141414]">
-                {activeService.title}
+                {displayTitle}
               </h3>
               <p className="mt-2.5 sm:mt-3 font-sans text-base sm:text-xl font-bold leading-snug text-[#141414]">
-                {activeExtra.mantra}
+                {displayMantra}
               </p>
 
               {/* Deliverables Matrix */}
               <div className="mt-6 sm:mt-7 border-t-2 border-[#141414]/15 pt-5 sm:pt-6">
                 <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#141414]/65">
-                  WHAT WE MAKE TOGETHER
+                  {t.whatWeMake}
                 </p>
                 <ul className="mt-3.5 sm:mt-4 grid grid-cols-1 gap-2.5 sm:gap-3 sm:grid-cols-2">
-                  {activeExtra.outputs.map((item) => (
+                  {displayOutputs.map((item) => (
                     <li
                       key={item}
                       className="flex items-start gap-2.5 border border-[#141414]/20 bg-[#F3EFE6] p-3"
@@ -168,10 +184,10 @@ export function AntiAgencyDisciplineLab({
               <div className="mt-7 sm:mt-8 flex flex-col gap-4 sm:gap-5 border-t-2 border-[#141414] pt-5 sm:pt-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <span className="block font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#141414]/60">
-                    BUILT FOR
+                    {t.builtFor}
                   </span>
                   <span className="mt-0.5 block font-sans text-sm font-bold text-[#141414]">
-                    {activeExtra.idealFor}
+                    {displayIdealFor}
                   </span>
                 </div>
 
@@ -180,7 +196,7 @@ export function AntiAgencyDisciplineLab({
                   cursorLabel="BRIEF"
                   className="inline-flex min-h-[48px] w-full sm:w-auto shrink-0 items-center justify-center gap-2 border-2 border-[#141414] bg-[#141414] px-6 py-3 font-display text-2xl font-black italic uppercase leading-none tracking-[0.02em] text-[#CBFF38] shadow-[4px_4px_0_#FF2090] transition-colors duration-150 hover:bg-[#FF2090] hover:text-white hover:shadow-[4px_4px_0_#141414] group"
                 >
-                  <span>START THIS PROJECT</span>
+                  <span>{t.cta}</span>
                   <ArrowUpRight className="w-5 h-5 stroke-[2.5] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </MagneticButton>
               </div>

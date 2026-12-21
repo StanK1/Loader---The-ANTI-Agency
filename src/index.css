@@ -9,8 +9,8 @@
   --color-tangerine: #FF7438;
   --color-lavender: #B7A0FF;
 
-  --font-display: "Barlow Condensed", "Bebas Neue", system-ui, sans-serif;
-  --font-bebas: "Bebas Neue", "Barlow Condensed", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Sofia Sans Extra Condensed", "Bebas Neue", system-ui, sans-serif;
+  --font-bebas: "Bebas Neue", "Sofia Sans Extra Condensed", "Barlow Condensed", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -26,13 +26,6 @@
   body {
     overflow-x: clip;
     position: relative;
-  }
-
-  /* Custom desktop cursor hides default only when active class is present */
-  body.has-custom-cursor,
-  body.has-custom-cursor a,
-  body.has-custom-cursor button {
-    cursor: none !important;
   }
 }
 

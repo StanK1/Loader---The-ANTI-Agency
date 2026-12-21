@@ -5,6 +5,7 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from '../../data/studioData';
+import { localizeProject, UI_COPY, useLang } from '../../i18n/translations';
 import { filterProjects } from '../../utils/studioLogic';
 import { HotPinkBrushStroke, SilverDuctTape } from './AntiAgencyHeroArt';
 
@@ -20,8 +21,12 @@ const FILTER_OPTIONS: ('All' | ProjectCategory)[] = [
 ];
 
 export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
+  const { lang } = useLang();
+  const t = UI_COPY[lang].dossier;
   const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>('All');
-  const visibleProjects = filterProjects(PROJECTS, activeCategory, true);
+  const visibleProjects = filterProjects(PROJECTS, activeCategory, true).map((p) =>
+    localizeProject(p, lang)
+  );
 
   const leadProject = visibleProjects[0];
   const secondaryProjects = visibleProjects.slice(1, 3);
@@ -40,21 +45,21 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono text-xs font-extrabold uppercase tracking-[0.16em] text-[#141414]/70">
-              SELECTED WORK / 2025 TO 2026
+              {t.eyebrow}
             </p>
             <h2
               id="selected-damage-heading"
               className="mt-2 font-display text-6xl sm:text-7xl lg:text-[84px] font-black uppercase leading-[0.86] tracking-[-0.03em] text-[#141414]"
             >
-              <span>SELECTED </span>
+              <span>{t.h1}</span>
               <span className="relative inline-block -rotate-1">
                 <HotPinkBrushStroke className="pointer-events-none absolute -inset-x-3 -inset-y-1 z-0 h-[112%] w-[114%]" />
-                <span className="relative z-10 text-[#141414]">DAMAGE.</span>
+                <span className="relative z-10 text-[#141414]">{t.h2}</span>
               </span>
             </h2>
           </div>
 
-          {/* Interactive Discipline Filter Tabs (clean horizontal swipe on mobile, wrap on sm+) */}
+          {/* Interactive Discipline Filter Tabs */}
           <div
             role="tablist"
             aria-label="Filter case studies by discipline"
@@ -63,6 +68,7 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
             {FILTER_OPTIONS.map((category) => {
               const isSelected = activeCategory === category;
               const count = filterProjects(PROJECTS, category, true).length;
+              const label = category === 'All' ? t.all : t.categories[category];
               return (
                 <button
                   key={category}
@@ -77,7 +83,7 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
                       : 'bg-[#F6F2E9] text-[#141414] hover:bg-[#CBFF38]'
                   }`}
                 >
-                  {category === 'All' ? `ALL (${count})` : `${category.toUpperCase()} (${count})`}
+                  {label} ({count})
                 </button>
               );
             })}
@@ -99,10 +105,8 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
                 data-cursor="CASE"
                 className="relative flex h-full w-full flex-col overflow-hidden border-2 border-[#141414] bg-[#141414] text-left shadow-[6px_6px_0_#141414] transition-shadow duration-200 hover:shadow-[9px_9px_0_#FF2090] focus-visible:outline-2 focus-visible:outline-[#1B3BFF]"
               >
-                {/* Decorative Masking Tape Top-Right */}
                 <SilverDuctTape className="absolute -right-2 top-3 sm:-right-3 sm:top-4 z-20 h-6 w-16 sm:h-7 sm:w-20 rotate-[18deg]" />
 
-                {/* Hero Poster Visual Frame */}
                 <div className="relative h-[275px] sm:h-[380px] lg:h-[430px] w-full overflow-hidden bg-[#1D1D1D]">
                   {leadProject.image ? (
                     <img
@@ -125,22 +129,19 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
                     </div>
                   )}
 
-                  {/* Dark Gradient Scrim for Crisp Text Legibility */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/35 to-transparent"
                   />
 
-                  {/* Top-Left Stamp */}
                   <div className="absolute left-3 top-3 sm:left-4 sm:top-4 z-10 flex items-center gap-1.5 sm:gap-2 bg-[#F3EFE6] px-2.5 py-1 sm:px-3 font-mono text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#141414] shadow-[3px_3px_0_#141414]">
-                    <span>CASE 01</span>
+                    <span>{t.casePrefix} 01</span>
                     <span aria-hidden="true">/</span>
-                    <span>{leadProject.category}</span>
+                    <span>{t.categories[leadProject.category]}</span>
                     <span className="hidden sm:inline" aria-hidden="true">/</span>
                     <span className="hidden sm:inline">{leadProject.year}</span>
                   </div>
 
-                  {/* Bottom Title Overlay */}
                   <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-7">
                     <div className="flex items-end justify-between gap-3 sm:gap-4">
                       <div>
@@ -159,7 +160,6 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
                   </div>
                 </div>
 
-                {/* Bottom Quantified Impact Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-t-2 border-[#141414] bg-[#F6F2E9] px-4 py-3.5 sm:px-7 sm:py-4">
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                     {leadProject.metrics.slice(0, 2).map((m) => (
@@ -174,13 +174,13 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
                     ))}
                   </div>
                   <span className="font-mono text-xs font-extrabold uppercase tracking-[0.12em] text-[#141414] group-hover:text-[#FF2090] transition-colors">
-                    INSPECT DOSSIER ↗
+                    {t.inspectDossier}
                   </span>
                 </div>
               </button>
             </article>
 
-            {/* Stacked Editorial Contact-Sheet Cases (5 columns on desktop) */}
+            {/* Stacked Editorial Contact-Sheet Cases */}
             {secondaryProjects.length > 0 && (
               <div className="flex flex-col gap-6 lg:col-span-5">
                 {secondaryProjects.map((project, idx) => (
@@ -191,7 +191,6 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
                       data-cursor="CASE"
                       className="flex h-full w-full flex-col sm:flex-row overflow-hidden border-2 border-[#141414] bg-[#F6F2E9] text-left shadow-[5px_5px_0_#141414] transition-shadow duration-200 hover:shadow-[8px_8px_0_#1B3BFF] focus-visible:outline-2 focus-visible:outline-[#1B3BFF]"
                     >
-                      {/* Thumbnail Column */}
                       <div className="relative h-48 sm:h-auto sm:w-[44%] shrink-0 overflow-hidden border-b-2 sm:border-b-0 sm:border-r-2 border-[#141414] bg-[#141414]">
                         {project.image ? (
                           <img
@@ -214,15 +213,14 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
                           </div>
                         )}
                         <span className="absolute left-2.5 top-2.5 bg-[#141414] px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#CBFF38]">
-                          CASE 0{idx + 2}
+                          {t.casePrefix} 0{idx + 2}
                         </span>
                       </div>
 
-                      {/* Details Column */}
                       <div className="flex flex-1 flex-col justify-between p-5">
                         <div>
                           <p className="font-mono text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#141414]/65">
-                            {project.category} / {project.year}
+                            {t.categories[project.category]} / {project.year}
                           </p>
                           <h3 className="mt-1 font-display text-3xl sm:text-4xl font-black italic uppercase leading-[0.9] text-[#141414] group-hover:text-[#1B3BFF] transition-colors">
                             {project.title}
@@ -255,15 +253,15 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
           </div>
         )}
 
-        {/* Underground Archive Index Strip (Remaining Projects) */}
+        {/* Underground Archive Index Strip */}
         {archiveProjects.length > 0 && (
           <div className="mt-8 border-2 border-[#141414] bg-[#141414] text-[#F3EFE6]">
             <div className="flex items-center justify-between gap-3 border-b border-white/15 px-4 sm:px-5 py-3">
               <span className="font-mono text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#CBFF38]">
-                FROM THE ARCHIVE
+                {t.archiveTitle}
               </span>
               <span className="hidden sm:inline font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-white/60">
-                TAP ANY PROJECT TO EXPLORE
+                {lang === 'bg' ? 'НАТИСНИ ПРОЕКТ, ЗА ДА РАЗГЛЕДАШ' : 'TAP ANY PROJECT TO EXPLORE'}
               </span>
             </div>
 
@@ -285,7 +283,7 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
                       {project.trademark ? '®' : ''}
                     </span>
                     <span className="hidden md:inline font-mono text-[11px] font-bold uppercase tracking-[0.1em] opacity-65">
-                      {project.category} / {project.year}
+                      {t.categories[project.category]} / {project.year}
                     </span>
                   </div>
 

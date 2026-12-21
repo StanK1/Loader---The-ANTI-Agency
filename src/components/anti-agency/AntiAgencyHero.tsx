@@ -5,6 +5,7 @@ import {
   ANTI_AGENCY_CUTOUTS,
   HERO_SERVICE_HOTSPOTS,
 } from '../../data/antiAgencyData';
+import { BG_SERVICE_LABELS, UI_COPY, useLang } from '../../i18n/translations';
 import { CutoutImage } from '../CutoutImage';
 import { BrushUnderline, DoodleCrown, FloatingObject } from '../FloatingObject';
 import {
@@ -32,6 +33,9 @@ export function AntiAgencyHero({
   onOpenContact,
   onExploreWork,
 }: AntiAgencyHeroProps) {
+  const { lang } = useLang();
+  const t = UI_COPY[lang].hero;
+  const navT = UI_COPY[lang].nav;
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
@@ -210,7 +214,7 @@ export function AntiAgencyHero({
               {/* Row 1: THE + Animated Hand-Drawn Crown */}
               <span className="hero-aa-word flex items-center gap-2 lg:gap-3 -rotate-[3deg]">
                 <span className="font-display text-[clamp(5.2rem,9.8vw,9.4rem)] font-black uppercase leading-[0.78] tracking-[-0.03em] text-[#141414]">
-                  THE
+                  {t.line1}
                 </span>
                 <FloatingObject
                   duration={4.6}
@@ -226,20 +230,20 @@ export function AntiAgencyHero({
               <span className="hero-aa-word relative my-1.5 inline-block -rotate-[3deg]">
                 <HotPinkBrushStroke className="pointer-events-none absolute -inset-x-6 -inset-y-2 z-0 h-[116%] w-[128%]" />
                 <span className="relative z-10 font-display text-[clamp(5.4rem,10vw,9.6rem)] font-black uppercase leading-[0.80] tracking-[-0.03em] text-[#141414]">
-                  ANTI-
+                  {t.line2}
                 </span>
               </span>
 
               {/* Row 3: AGENCY. */}
               <span className="hero-aa-word block -rotate-[3deg] font-display text-[clamp(5.2rem,9.8vw,9.4rem)] font-black uppercase leading-[0.80] tracking-[-0.03em] text-[#141414]">
-                AGENCY.
+                {t.line3}
               </span>
             </h1>
 
             {/* Typewriter Subcopy + Acid-Lime Highlighter Underline */}
             <div className="hero-aa-word mt-4 lg:mt-5 ml-[5%] lg:ml-[8%] max-w-[255px]">
               <p className="font-mono text-[12px] lg:text-[14px] font-bold uppercase leading-[1.36] tracking-[0.04em] text-[#141414]">
-                A CREATIVE STUDIO FOR BRANDS THAT REFUSE TO PLAY BY THE RULES.
+                {t.subline}
               </p>
               <div className="mt-1 w-44 lg:w-52">
                 <BrushUnderline color="#CBFF38" className="w-full h-3.5" />
@@ -266,6 +270,7 @@ export function AntiAgencyHero({
           >
             {HERO_SERVICE_HOTSPOTS.map((spot) => {
               const active = hoveredService === spot.id;
+              const displayLabel = lang === 'bg' ? BG_SERVICE_LABELS[spot.id] ?? spot.label : spot.label;
               return (
                 <button
                   key={spot.id}
@@ -276,7 +281,7 @@ export function AntiAgencyHero({
                   onFocus={() => setHoveredService(spot.id)}
                   onBlur={() => setHoveredService(null)}
                   data-cursor="INQUIRE"
-                  aria-label={`Inquire about ${spot.label}`}
+                  aria-label={`Inquire about ${displayLabel}`}
                   className={`hero-aa-strip group flex items-center gap-2 px-4 py-1.5 lg:px-5 lg:py-2 font-display text-xl lg:text-[26px] font-black uppercase leading-none tracking-[0.02em] -rotate-[5deg] transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-[#1B3BFF] ${
                     active
                       ? 'bg-[#CBFF38] text-[#141414] -translate-x-3 drop-shadow-[4px_5px_0_rgba(20,20,20,0.85)]'
@@ -287,7 +292,7 @@ export function AntiAgencyHero({
                       'polygon(2% 6%, 98% 0%, 100% 34%, 97% 66%, 99% 96%, 1% 100%, 0% 62%, 2% 28%)',
                   }}
                 >
-                  <span className="whitespace-nowrap">{spot.label}</span>
+                  <span className="whitespace-nowrap">{displayLabel}</span>
                   <ArrowUpRight className="w-4 h-4 lg:w-5 lg:h-5 stroke-[2.7] shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
               );
@@ -418,13 +423,13 @@ export function AntiAgencyHero({
             }}
           >
             <p className="font-display text-xl lg:text-2xl font-black italic uppercase leading-[0.88] tracking-[0.02em] text-[#141414]">
-              IDEAS
+              {t.corner[0]}
               <br />
-              BRANDS
+              {t.corner[1]}
               <br />
-              CULTURE
+              {t.corner[2]}
               <br />
-              CHAOS
+              {t.corner[3]}
             </p>
           </div>
         </div>
@@ -496,7 +501,7 @@ export function AntiAgencyHero({
             <div className="select-none">
               <div className="hero-aa-word flex items-center gap-1.5 -rotate-[4deg]">
                 <span className="font-display text-[clamp(4.05rem,18.2vw,5.8rem)] font-black uppercase leading-[0.78] tracking-[-0.03em] text-[#141414]">
-                  THE
+                  {t.line1}
                 </span>
                 <FloatingObject duration={4.5} yRange={5} rotateRange={6} className="-translate-y-1.5">
                   <DoodleCrown color="#141414" className="w-13 h-10 sm:w-16 sm:h-12" />
@@ -506,19 +511,19 @@ export function AntiAgencyHero({
               <div className="hero-aa-word relative my-0.5 inline-block -rotate-[4deg]">
                 <HotPinkBrushStroke className="pointer-events-none absolute -inset-x-5 -inset-y-1.5 z-0 h-[116%] w-[130%]" />
                 <span className="relative z-10 font-display text-[clamp(4.2rem,19vw,6rem)] font-black uppercase leading-[0.80] tracking-[-0.03em] text-[#141414]">
-                  ANTI-
+                  {t.line2}
                 </span>
               </div>
 
               <div className="hero-aa-word -rotate-[4deg] font-display text-[clamp(4.05rem,18.2vw,5.8rem)] font-black uppercase leading-[0.80] tracking-[-0.03em] text-[#141414]">
-                AGENCY.
+                {t.line3}
               </div>
             </div>
 
             {/* Typewriter Tagline + Acid-Lime Highlighter Underline */}
             <div className="hero-aa-word mt-2 ml-1 max-w-[225px] sm:max-w-[270px] -rotate-[3deg]">
               <p className="font-mono text-[10px] sm:text-[12px] font-extrabold uppercase leading-[1.3] tracking-[0.03em] text-[#141414]">
-                A CREATIVE STUDIO FOR BRANDS THAT REFUSE TO PLAY BY THE RULES.
+                {t.subline}
               </p>
               <div className="mt-0.5 ml-auto w-26 sm:w-32">
                 <BrushUnderline color="#CBFF38" className="w-full h-2.5" />
@@ -562,22 +567,25 @@ export function AntiAgencyHero({
 
           {/* LAYER 4A: 4 Interactive Torn-Paper Service Strips Layered on Right Side */}
           <div className="absolute right-[1.5%] top-[51.5%] sm:top-[53.5%] z-[24] flex flex-col items-end gap-1">
-            {HERO_SERVICE_HOTSPOTS.map((spot) => (
-              <button
-                key={spot.id}
-                type="button"
-                onClick={() => onSelectServiceTitle(spot.serviceTitle)}
-                aria-label={`Inquire about ${spot.label}`}
-                className="hero-aa-strip group flex min-h-[30px] items-center gap-1 bg-[#F6F2E9] px-2.5 py-1 sm:px-3.5 sm:py-1.5 font-display text-[14px] sm:text-[18px] font-black uppercase leading-none tracking-[0.02em] text-[#141414] -rotate-[4.5deg] drop-shadow-[0_3px_5px_rgba(0,0,0,0.38)] active:bg-[#CBFF38] hover:bg-[#CBFF38] transition-colors focus-visible:outline-2 focus-visible:outline-[#1B3BFF]"
-                style={{
-                  clipPath:
-                    'polygon(2% 6%, 98% 0%, 100% 34%, 97% 66%, 99% 96%, 1% 100%, 0% 62%, 2% 28%)',
-                }}
-              >
-                <span className="whitespace-nowrap">{spot.label}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.7] shrink-0" />
-              </button>
-            ))}
+            {HERO_SERVICE_HOTSPOTS.map((spot) => {
+              const displayLabel = lang === 'bg' ? BG_SERVICE_LABELS[spot.id] ?? spot.label : spot.label;
+              return (
+                <button
+                  key={spot.id}
+                  type="button"
+                  onClick={() => onSelectServiceTitle(spot.serviceTitle)}
+                  aria-label={`Inquire about ${displayLabel}`}
+                  className="hero-aa-strip group flex min-h-[30px] items-center gap-1 bg-[#F6F2E9] px-2.5 py-1 sm:px-3.5 sm:py-1.5 font-display text-[14px] sm:text-[18px] font-black uppercase leading-none tracking-[0.02em] text-[#141414] -rotate-[4.5deg] drop-shadow-[0_3px_5px_rgba(0,0,0,0.38)] active:bg-[#CBFF38] hover:bg-[#CBFF38] transition-colors focus-visible:outline-2 focus-visible:outline-[#1B3BFF]"
+                  style={{
+                    clipPath:
+                      'polygon(2% 6%, 98% 0%, 100% 34%, 97% 66%, 99% 96%, 1% 100%, 0% 62%, 2% 28%)',
+                  }}
+                >
+                  <span className="whitespace-nowrap">{displayLabel}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.7] shrink-0" />
+                </button>
+              );
+            })}
           </div>
 
           {/* LAYER 4B: Animated Dripping Acid-Lime Spray Smiley Tucked Cleanly Between Model & Pink CRT TV */}
@@ -609,7 +617,7 @@ export function AntiAgencyHero({
             </FloatingObject>
           </div>
 
-          {/* LAYER 4D: Lower-Left Clickable Torn-Paper Mini Nav Strip (WORK • SERVICES • ABOUT • CONTACT) */}
+          {/* LAYER 4D: Lower-Left Clickable Torn-Paper Mini Nav Strip */}
           <nav
             aria-label="Quick section jump"
             className="absolute left-[2.5%] bottom-[8px] z-[26] flex items-center gap-1.5 bg-[#F6F2E9]/95 px-2.5 py-1 shadow-[0_4px_10px_rgba(0,0,0,0.28)]"
@@ -617,22 +625,22 @@ export function AntiAgencyHero({
               clipPath: 'polygon(1% 6%, 99% 0%, 100% 94%, 0% 100%)',
             }}
           >
-            {[
-              { label: 'WORK', href: '#work' },
-              { label: 'SERVICES', href: '#services' },
-              { label: 'ABOUT', href: '#manifesto' },
-              { label: 'CONTACT', href: '#contact' },
-            ].map((item, idx) => (
-              <span key={item.label} className="inline-flex items-center gap-1.5">
+            {([
+              { key: 'WORK', href: '#work' },
+              { key: 'SERVICES', href: '#services' },
+              { key: 'ABOUT', href: '#manifesto' },
+              { key: 'CONTACT', href: '#contact' },
+            ] as const).map((item, idx) => (
+              <span key={item.key} className="inline-flex items-center gap-1.5">
                 {idx > 0 && (
                   <span aria-hidden="true" className="text-[8px] font-black text-[#141414]/60">
-                    •
+                    /
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={() => {
-                    if (item.label === 'CONTACT' && onOpenContact) {
+                    if (item.key === 'CONTACT' && onOpenContact) {
                       onOpenContact();
                       return;
                     }
@@ -640,14 +648,14 @@ export function AntiAgencyHero({
                   }}
                   className="font-mono text-[9px] font-extrabold uppercase tracking-[0.06em] text-[#141414] active:text-[#FF2090]"
                 >
-                  {item.label}
+                  {navT[item.key]}
                 </button>
               </span>
             ))}
           </nav>
         </div>
 
-        {/* LAYER 5: Flush 6-Frame Contact-Sheet Filmstrip + Corner IDEAS/BRANDS/CULTURE/CHAOS Note */}
+        {/* LAYER 5: Flush 6-Frame Contact-Sheet Filmstrip + Corner Note */}
         <div className="relative z-[28] bg-[#141414] px-1.5 py-1.5">
           <div className="grid grid-cols-6 gap-1">
             <div className="h-11 sm:h-14 overflow-hidden border border-white/25 bg-[#141414]">
@@ -696,13 +704,13 @@ export function AntiAgencyHero({
             }}
           >
             <p className="font-display text-[12px] font-black italic uppercase leading-[0.9] tracking-[0.02em] text-[#141414]">
-              IDEAS
+              {t.corner[0]}
               <br />
-              BRANDS
+              {t.corner[1]}
               <br />
-              CULTURE
+              {t.corner[2]}
               <br />
-              CHAOS
+              {t.corner[3]}
             </p>
             <svg viewBox="0 0 64 12" className="mt-0.5 w-11 h-2.5" fill="none">
               <path
@@ -716,7 +724,7 @@ export function AntiAgencyHero({
           </div>
         </div>
 
-        {/* LAYER 6: Bottom Jagged Hot-Pink Band + Full-Width Acid-Lime LET'S TALK / EXPLORE WORK CTA Bar */}
+        {/* LAYER 6: Bottom Jagged Hot-Pink Band + Full-Width Acid-Lime CTA Bar */}
         <div className="relative z-[26] bg-[#FF2090] px-3.5 pt-3.5 pb-4">
           {/* Torn White/Cream Paper Rip Along Top of Pink Band */}
           <svg
@@ -735,7 +743,7 @@ export function AntiAgencyHero({
               className="flex min-h-[44px] w-full items-center justify-center gap-2 pt-2 pb-0.5 text-[#141414] active:bg-[#d8ff66] transition-colors focus-visible:outline-2 focus-visible:outline-[#1B3BFF]"
             >
               <span className="font-display text-[28px] font-black italic uppercase leading-none tracking-[0.02em]">
-                LET&apos;S TALK
+                {navT.letsTalk}
               </span>
               <ArrowUpRight className="w-5 h-5 stroke-[2.8]" />
             </button>
@@ -750,7 +758,7 @@ export function AntiAgencyHero({
               }}
               className="flex min-h-[26px] w-full items-center justify-center gap-1 pb-1.5 font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#141414]/85 active:text-[#1B3BFF]"
             >
-              <span>EXPLORE WORK ↓</span>
+              <span>{t.exploreWork}</span>
             </button>
           </div>
         </div>
