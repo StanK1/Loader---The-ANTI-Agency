@@ -40,7 +40,7 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono text-xs font-extrabold uppercase tracking-[0.16em] text-[#141414]/70">
-              CONCEPT LAB / SPEC DIRECTIONS
+              SELECTED WORK / 2025 TO 2026
             </p>
             <h2
               id="selected-damage-heading"
@@ -133,7 +133,7 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
 
                   {/* Top-Left Stamp */}
                   <div className="absolute left-3 top-3 sm:left-4 sm:top-4 z-10 flex items-center gap-1.5 sm:gap-2 bg-[#F3EFE6] px-2.5 py-1 sm:px-3 font-mono text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#141414] shadow-[3px_3px_0_#141414]">
-                    <span>CONCEPT 01</span>
+                    <span>CASE 01</span>
                     <span aria-hidden="true">/</span>
                     <span>{leadProject.category}</span>
                     <span className="hidden sm:inline" aria-hidden="true">/</span>
@@ -214,7 +214,7 @@ export function AntiAgencyDossier({ onSelectProject }: AntiAgencyDossierProps) {
                           </div>
                         )}
                         <span className="absolute left-2.5 top-2.5 bg-[#141414] px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#CBFF38]">
-                          CONCEPT 0{idx + 2}
+                          CASE 0{idx + 2}
                         </span>
                       </div>
 
