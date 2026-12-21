@@ -45,6 +45,43 @@ const HERO_ORIGINAL_STRIP = [
   },
 ] as const;
 
+/** Printed-newsletter masthead: issue line over a thick + thin double rule. */
+function NewsletterMasthead({ compact = false }: { compact?: boolean }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none select-none">
+      <div
+        className={`flex items-center justify-between font-mono font-extrabold uppercase text-[#141414] ${
+          compact ? 'text-[9px] tracking-[0.12em] pb-1.5' : 'text-[11px] tracking-[0.18em] pb-2'
+        }`}
+      >
+        <span>Vol. I &mdash; Issue No. 01</span>
+        <span
+          className={`italic normal-case tracking-[0.02em] font-semibold ${compact ? 'text-[12px]' : 'text-[15px]'}`}
+          style={{ fontFamily: '"Fraunces", Georgia, serif' }}
+        >
+          Winter 2026
+        </span>
+        <span>Free copy</span>
+      </div>
+      <div className="h-[3px] bg-[#141414]" />
+      <div className="mt-[3px] h-px bg-[#141414]" />
+    </div>
+  );
+}
+
+/** Faint "greeked" body copy: two narrow newsprint columns seen from a distance. */
+function NewsprintColumns({ className }: { className: string }) {
+  const lines = {
+    backgroundImage: 'repeating-linear-gradient(180deg, rgba(20,20,20,0.08) 0 3px, transparent 3px 8px)',
+  };
+  return (
+    <div aria-hidden="true" className={`flex gap-3 ${className}`}>
+      <div className="flex-1" style={lines} />
+      <div className="flex-1" style={lines} />
+    </div>
+  );
+}
+
 export function AntiAgencyHero({
   onSelectServiceTitle,
   onOpenContact,
@@ -140,6 +177,19 @@ export function AntiAgencyHero({
             className="pointer-events-none absolute inset-0 z-[1] anti-newsprint-filter"
           />
 
+          {/* ==================== NEWSLETTER BACKDROP: MASTHEAD, COLUMN RULES, NEWSPRINT COLUMNS ==================== */}
+          <div className="absolute inset-x-[3%] lg:inset-x-[3.5%] top-4 z-[2]">
+            <NewsletterMasthead />
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-[3%] lg:inset-x-[3.5%] top-[64px] bottom-[110px] z-[2]">
+            {/* Thin column rules splitting the page into three newspaper columns */}
+            <div className="absolute inset-y-0 left-[34%] w-px bg-[#141414]/25" />
+            <div className="absolute inset-y-0 left-[69%] w-px bg-[#141414]/25" />
+            {/* Greeked body copy filling the quiet ends of the side columns */}
+            <NewsprintColumns className="absolute bottom-0 left-0 w-[31%] h-[56px]" />
+            <NewsprintColumns className="absolute bottom-0 right-0 w-[28%] h-[88px]" />
+          </div>
+
           {/* Electric Cobalt Blue Paint Splatter Behind Center Model */}
           <div
             className="pointer-events-none absolute left-[27%] lg:left-[29%] top-[2%] z-[4] w-[48%] lg:w-[46%]"
@@ -167,7 +217,7 @@ export function AntiAgencyHero({
 
           {/* ==================== LEFT COLUMN: HEADLINE + LARGE READABLE SUBLINE ==================== */}
           <div
-            className="absolute left-[3%] lg:left-[3.5%] top-[5%] z-[18] w-[36%] max-w-[490px]"
+            className="absolute left-[3%] lg:left-[3.5%] top-[84px] lg:top-[88px] z-[18] w-[36%] max-w-[490px]"
             style={layerTransform(0.25)}
           >
             <div className="hero-aa-word mb-3 inline-flex items-center gap-2 border-2 border-[#141414] bg-[#F8F5EE] px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#141414] shadow-[3px_3px_0_#141414]">
@@ -300,9 +350,12 @@ export function AntiAgencyHero({
         data-testid="anti-agency-mobile-hero"
         className="md:hidden relative z-10 w-full overflow-hidden bg-[#F3EFE6]"
       >
-        <div className="relative px-4 pt-5 pb-6">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 anti-newsprint-filter" />
+        <div className="relative px-4 pt-4 pb-6">
+          <NewsletterMasthead compact />
+
           {/* Origin Stamp */}
-          <div className="inline-flex items-center gap-2 border-2 border-[#141414] bg-[#F8F5EE] px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#141414] shadow-[2px_2px_0_#141414]">
+          <div className="mt-4 inline-flex items-center gap-2 border-2 border-[#141414] bg-[#F8F5EE] px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#141414] shadow-[2px_2px_0_#141414]">
             <span>SOFIA, EU</span>
             <span aria-hidden="true">/</span>
             <span className="text-[#1B3BFF]">CREATIVE LAB</span>
